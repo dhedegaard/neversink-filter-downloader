@@ -11,14 +11,10 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7
 
       - name: Install stable toolchain
-        uses: actions-rs/toolchain@v1
-        with:
-          profile: minimal
-          toolchain: stable
-          override: true
+        uses: dtolnay/rust-toolchain@stable
 
       - name: Test the program
         run: cargo test
@@ -39,7 +35,7 @@ jobs:
             | true"
 
       - name: Archive Release
-        uses: TheDoctor0/zip-release@0.6.0
+        uses: TheDoctor0/zip-release@0.7.6
         with:
           type: "zip"
           filename: "neversink-filter-downloader.zip"
